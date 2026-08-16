@@ -72,7 +72,7 @@ namespace Arcweave.Project
             var output = i.RunScript(RawContent);
             if ( output.Changes.Count > 0 ) {
                 foreach ( var change in output.Changes ) {
-                    Project.SetVariable(change.Key, change.Value);
+                    Project.SetVariableById(change.Key, change.Value);
                 }
             }
 
@@ -81,7 +81,12 @@ namespace Arcweave.Project
 
         Path INode.ResolvePath(Path path)
         {
-            if (string.IsNullOrEmpty(path.label)) { path.label = Title; }
+            if (string.IsNullOrEmpty(path.label))
+            {
+                var i = new AwInterpreter(Project, Id);
+                var output = i.RunScript(Title);
+                path.label = Utils.CleanString(output.Output);
+            }
             path.TargetElement = this;
             return path;
         }

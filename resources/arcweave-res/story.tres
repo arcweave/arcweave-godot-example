@@ -52,6 +52,7 @@ project_settings = {
 "22780ff3-64a2-40e8-a2e4-e753809c020a": {
 "cId": "3846c37c-07a1-4c04-98e2-26cd026295d1",
 "cType": "components",
+"customId": "obj_id",
 "name": "obj_id",
 "value": {
 "data": "DRAKE",
@@ -62,6 +63,7 @@ project_settings = {
 "3701ac1c-4d2d-4418-8ab6-4b773cfe98d9": {
 "cId": "647349ca-9ebb-4d5f-b81e-500761ec1c5a",
 "cType": "components",
+"customId": "obj_id",
 "name": "obj_id",
 "value": {
 "data": "WANDA",
@@ -82,9 +84,11 @@ project_settings = {
 "4804bbd8-32c0-4c5e-8905-35c17f0b948f": {
 "cId": "647349ca-9ebb-4d5f-b81e-500761ec1c5a",
 "cType": "components",
+"customId": "race",
 "name": "Race",
 "value": {
-"data": "<p>Half-elf</p>",
+"data": "Half-elf",
+"plain": true,
 "type": "string"
 }
 },
@@ -101,6 +105,7 @@ project_settings = {
 "50e58bbc-9084-4b14-81f1-173393835d5e": {
 "cId": "5feea546-dde8-4445-b8a1-29194c6ff0d5",
 "cType": "components",
+"customId": "weather",
 "name": "Weather",
 "value": {
 "data": "Clear",
@@ -111,6 +116,7 @@ project_settings = {
 "5efdbbc2-5a4d-4fb9-bb9b-994e1b4bb35c": {
 "cId": "82820a96-708d-4a05-b2aa-21e8d582d5de",
 "cType": "components",
+"customId": "obj_id",
 "name": "obj_id",
 "value": {
 "data": "HEALER",
@@ -121,6 +127,7 @@ project_settings = {
 "5f504b6a-8dfd-4a32-b1b2-e45cb1772e8a": {
 "cId": "3846c37c-07a1-4c04-98e2-26cd026295d1",
 "cType": "components",
+"customId": "race",
 "name": "Race",
 "value": {
 "data": "Human",
@@ -128,9 +135,20 @@ project_settings = {
 "type": "string"
 }
 },
+"704e8154-cb2a-4832-981e-56b475d941fd": {
+"cId": "ef8116b9-c38d-473d-9c0a-600bc37a010d",
+"cType": "boards",
+"customId": "times_met",
+"name": "times_met",
+"value": {
+"data": 0.0,
+"type": "integer"
+}
+},
 "8b411368-82b1-4166-a308-f2ffeed71a4e": {
 "cId": "5feea546-dde8-4445-b8a1-29194c6ff0d5",
 "cType": "components",
+"customId": "time",
 "name": "Time",
 "value": {
 "data": "Day",
@@ -161,6 +179,7 @@ project_settings = {
 "96cefbf8-2c24-424c-9538-3533e52d38c6": {
 "cId": "82820a96-708d-4a05-b2aa-21e8d582d5de",
 "cType": "components",
+"customId": "race",
 "name": "Race",
 "value": {
 "data": "Human",
@@ -191,6 +210,7 @@ project_settings = {
 "9d863621-49d6-4f34-a893-20dd24645345": {
 "cId": "3846c37c-07a1-4c04-98e2-26cd026295d1",
 "cType": "components",
+"customId": "color",
 "name": "Color",
 "value": {
 "data": "Brown",
@@ -201,6 +221,7 @@ project_settings = {
 "a15b1c0d-c674-4b42-99a2-659d9bfcc049": {
 "cId": "647349ca-9ebb-4d5f-b81e-500761ec1c5a",
 "cType": "components",
+"customId": "color",
 "name": "Color",
 "value": {
 "data": "Blue",
@@ -211,6 +232,7 @@ project_settings = {
 "b36b6cc2-7dab-4582-b420-7e470ceb90d4": {
 "cId": "82820a96-708d-4a05-b2aa-21e8d582d5de",
 "cType": "components",
+"customId": "color",
 "name": "Color",
 "value": {
 "data": "Red",
@@ -236,6 +258,26 @@ project_settings = {
 "data": "<p>Time: <strong>Day</strong> or <strong>Night</strong></p><p>Weather: <strong>Clear</strong> or <strong>Rain</strong></p>",
 "type": "string"
 }
+},
+"eb9174b6-02e4-412b-93b5-866c00398ffb": {
+"cId": "647349ca-9ebb-4d5f-b81e-500761ec1c5a",
+"cType": "components",
+"customId": "health",
+"name": "health",
+"value": {
+"data": 5.0,
+"type": "integer"
+}
+},
+"fabc9f11-60d3-4d35-8a1a-e1883d838865": {
+"cId": "ef8116b9-c38d-473d-9c0a-600bc37a010d",
+"cType": "boards",
+"name": null,
+"value": {
+"data": null,
+"plain": true,
+"type": "string"
+}
 }
 },
 "boards": {
@@ -246,11 +288,6 @@ project_settings = {
 "jumpers": ["49be178c-30a9-4160-b065-1a72e3626a65"],
 "name": "Healer Dialogue",
 "notes": ["034133c4-42d2-45af-9db6-351eadfd5a1e", "3701967c-5c90-4474-8838-39d634d1ebf7"]
-},
-"2ad15ff6-f2ba-4f1d-9d9d-68938c683d7e": {
-"children": ["449db8e2-4a21-4a73-aece-f0435e7319fb", "733b1cc4-6d51-4ad6-9fba-444b4f2d98f3"],
-"name": "Root",
-"root": true
 },
 "449db8e2-4a21-4a73-aece-f0435e7319fb": {
 "branches": [],
@@ -266,8 +303,10 @@ project_settings = {
 "name": "Dialogues"
 },
 "ef8116b9-c38d-473d-9c0a-600bc37a010d": {
+"attributes": ["fabc9f11-60d3-4d35-8a1a-e1883d838865", "704e8154-cb2a-4832-981e-56b475d941fd"],
 "branches": ["0d845415-33d5-4486-9514-32b88e17e6b2", "b16dc6eb-d3f3-40da-b00a-3c71b17ed257", "5d6f37af-3b82-484b-a3c9-5802db1c575f", "c995129b-2d4e-4c01-8f3d-ad66914ee2a1"],
 "connections": ["8a89cabd-7542-48db-b501-3c0019145989", "6cb7b540-1bb4-4eac-88ae-bfd8e7703013", "62a9e84c-9652-4636-a796-73a75488bb79", "2b9d43d7-6eee-42d0-82ae-dcd08a897130", "9327955d-269b-4c52-8c93-3172f7b4f721", "325f3cda-c786-4259-b95b-e09a399c58fd", "55f77cc3-8c0f-4ff5-b020-2098736aef4d", "3b190ec6-1525-484f-aa4f-5422ff176288", "02dfbe78-ae86-4525-8af9-51a54d58193b", "b7c621dc-9c04-4e58-b59a-395521ecb171", "e2c7e296-ab05-49f8-9247-e9a3b33dd6e9", "929b7bfd-ff9a-471f-ba1b-a5ace253c5f4", "4a58bb7e-43b4-4cc9-9a84-9c05618ad8ac", "a8cf1f72-a10e-44ca-b026-86895f7bcc40", "4fd2cc78-c8ff-48fd-bcbc-b0e8c42f857d", "60df4786-8a65-46ee-a3e9-1df36a5e1f39", "d334c938-ed9e-4869-8307-1dc3a2a1149f", "542a8cf5-54fe-42ea-8b23-694dee1106da"],
+"customId": "wanda_dialogue",
 "elements": ["dbbbec36-4a9c-4cad-8533-c9f421a5093d", "5265ceac-f13f-47fc-a02c-6eda7eea6b90", "50ba3de5-f14b-4703-9e2e-c0b2ccb9d407", "63bee155-1348-4b82-a52d-24c96143c9db", "045ab2b6-6d77-43f7-a7b4-e275f41667c3", "4d7d2516-68e0-450c-a580-65c0b2616965", "62d0eaea-ccd4-4020-8bf9-7b00c7397684", "a690068b-49db-44ee-94ca-ebf4627c8141", "61b54b64-7376-4b5e-ae0d-cc1b390e16b7", "be67a949-dd00-4460-98c9-45067f0d331f"],
 "jumpers": ["7a7524ef-e636-4baa-99ae-582efdd902b0", "d7f26011-d6d6-4c92-aa3b-3a074ff647aa", "28e3009a-e164-4679-92c3-977615b1eb4b", "895bcae0-a11a-4d57-8cdc-82d8f95f75a6"],
 "name": "Wanda Dialogue",
@@ -330,6 +369,7 @@ project_settings = {
 }
 },
 "attributes": ["9d863621-49d6-4f34-a893-20dd24645345", "5f504b6a-8dfd-4a32-b1b2-e45cb1772e8a", "22780ff3-64a2-40e8-a2e4-e753809c020a"],
+"customId": "drake_miles",
 "name": "Drake Miles"
 },
 "5feea546-dde8-4445-b8a1-29194c6ff0d5": {
@@ -340,6 +380,7 @@ project_settings = {
 }
 },
 "attributes": ["8b411368-82b1-4166-a308-f2ffeed71a4e", "50e58bbc-9084-4b14-81f1-173393835d5e", "eac1cd3b-d6ad-41a1-b2cd-f1734e8c46e3"],
+"customId": "environment",
 "name": "Environment"
 },
 "647349ca-9ebb-4d5f-b81e-500761ec1c5a": {
@@ -348,13 +389,9 @@ project_settings = {
 "id": "fd70f4a4-578f-442f-9e5c-78872289818f"
 }
 },
-"attributes": ["a15b1c0d-c674-4b42-99a2-659d9bfcc049", "4804bbd8-32c0-4c5e-8905-35c17f0b948f", "3701ac1c-4d2d-4418-8ab6-4b773cfe98d9"],
+"attributes": ["a15b1c0d-c674-4b42-99a2-659d9bfcc049", "4804bbd8-32c0-4c5e-8905-35c17f0b948f", "3701ac1c-4d2d-4418-8ab6-4b773cfe98d9", "eb9174b6-02e4-412b-93b5-866c00398ffb"],
+"customId": "wanda",
 "name": "Wanda Elandor"
-},
-"65005bda-15d0-41c5-867f-68c118829f08": {
-"children": ["036db898-0cb9-4a29-b19d-3e8f3288d9a2", "e175e706-97ec-42a8-8791-7855b29396e7"],
-"name": "Root",
-"root": true
 },
 "82820a96-708d-4a05-b2aa-21e8d582d5de": {
 "assets": {
@@ -363,6 +400,7 @@ project_settings = {
 }
 },
 "attributes": ["b36b6cc2-7dab-4582-b420-7e470ceb90d4", "96cefbf8-2c24-424c-9538-3533e52d38c6", "5efdbbc2-5a4d-4fb9-bb9b-994e1b4bb35c"],
+"customId": "healer",
 "name": "Healer"
 },
 "e175e706-97ec-42a8-8791-7855b29396e7": {
@@ -377,7 +415,7 @@ project_settings = {
 },
 "462433eb-bc14-49df-af13-91c19e63b65c": {
 "output": "a8cf1f72-a10e-44ca-b026-86895f7bcc40",
-"script": "wanda_health &lt; 40"
+"script": "wanda.health &lt; 40"
 },
 "48d4095c-c6d2-4009-b68e-9ce92a61edd1": {
 "output": "b7c621dc-9c04-4e58-b59a-395521ecb171",
@@ -393,7 +431,7 @@ project_settings = {
 },
 "d9854a9f-617f-4d0f-8ccf-42f2e0419c36": {
 "output": "e2c7e296-ab05-49f8-9247-e9a3b33dd6e9",
-"script": "wanda_health &gt;= 40"
+"script": "wanda.health &gt;= 40"
 },
 "f8e12e95-43b7-4d42-9844-5402665b24ef": {
 "output": "2b9d43d7-6eee-42d0-82ae-dcd08a897130",
@@ -706,10 +744,12 @@ project_settings = {
 "045ab2b6-6d77-43f7-a7b4-e275f41667c3": {
 "autoHeight": true,
 "components": ["647349ca-9ebb-4d5f-b81e-500761ec1c5a"],
-"content": "<pre><code>wanda_health += 50</code></pre><pre><code>have_potion = false</code></pre><p><em>[Wanda gulps down the potion.]</em></p>",
+"content": "<pre><code>wanda.health += 50</code></pre><pre><code>have_potion = false</code></pre><p><em>[Wanda gulps down the potion.]</em></p>",
+"height": 280.0,
 "outputs": ["9327955d-269b-4c52-8c93-3172f7b4f721"],
 "theme": "moss",
 "title": "<p>Giving healing potion</p>",
+"width": 301.0,
 "x": 12380.0,
 "y": 10600.0
 },
@@ -718,9 +758,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["82820a96-708d-4a05-b2aa-21e8d582d5de"],
 "content": "<p>No worries. Don't be a stranger.</p>",
+"height": 185.0,
 "outputs": ["008e74f9-5c23-4111-838e-44b4121db526"],
 "theme": "brown",
 "title": "<p>wrong turn no worries</p>",
+"width": 301.0,
 "x": 11480.0,
 "y": 11200.0
 },
@@ -728,9 +770,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["647349ca-9ebb-4d5f-b81e-500761ec1c5a"],
 "content": "<p>The healer.... potion....</p>",
+"height": 185.0,
 "outputs": ["542a8cf5-54fe-42ea-8b23-694dee1106da"],
 "theme": "gold",
 "title": "<p>No potion to give</p>",
+"width": 301.0,
 "x": 12380.0,
 "y": 10920.0
 },
@@ -739,20 +783,24 @@ project_settings = {
 "autoHeight": true,
 "components": ["647349ca-9ebb-4d5f-b81e-500761ec1c5a"],
 "content": "<p>Please... Be quick...</p>",
+"height": 185.0,
 "outputs": ["325f3cda-c786-4259-b95b-e09a399c58fd"],
 "theme": "gold",
 "title": "<p>Please, quickly</p>",
+"width": 301.0,
 "x": 11660.0,
 "y": 11460.0
 },
 "5265ceac-f13f-47fc-a02c-6eda7eea6b90": {
 "attributes": ["11006864-6f66-4c2c-a3b7-d3fae8febc42"],
-"autoHeight": false,
+"autoHeight": true,
 "components": ["647349ca-9ebb-4d5f-b81e-500761ec1c5a"],
-"content": "<pre><code>if wanda_health < 40</code></pre><p>Help me, Stranger.... I am wounded...</p><pre><code>else</code></pre><p>Thank you for saving my life!</p><pre><code>endif</code></pre>",
+"content": "<pre><code>if wanda.health < 40</code></pre><p>Help me, Stranger.... I am wounded...</p><pre><code>else</code></pre><p>Thank you for saving my life!</p><pre><code>endif</code></pre><pre><code>wanda_dialogue.times_met += 1 </code></pre>",
+"height": 412.0,
 "outputs": ["8a89cabd-7542-48db-b501-3c0019145989", "02dfbe78-ae86-4525-8af9-51a54d58193b", "4a58bb7e-43b4-4cc9-9a84-9c05618ad8ac"],
 "theme": "cyan",
 "title": "<p>Start</p>",
+"width": 321.0,
 "x": 9720.0,
 "y": 10620.0
 },
@@ -760,9 +808,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["3846c37c-07a1-4c04-98e2-26cd026295d1"],
 "content": "<p>There's a girl by the road in grave danger. Do you have anything to heal her?</p>",
+"height": 226.0,
 "outputs": ["90872a7c-0f63-472b-8330-a6b14d824aeb"],
 "theme": "moss",
 "title": "<p>Ask for help (successfully)</p>",
+"width": 301.0,
 "x": 11120.0,
 "y": 10340.0
 },
@@ -770,9 +820,11 @@ project_settings = {
 "autoHeight": true,
 "components": [],
 "content": "<p><strong>Setting</strong>:<br>• a forest</p><p><strong>Player</strong>:<br>• <span class=\"mention-component mention\" data-id=\"3846c37c-07a1-4c04-98e2-26cd026295d1\" data-label=\"Drake Miles\" data-type=\"component\">Drake Miles</span></p><p><strong>NPCs</strong>:<br>• <span class=\"mention-component mention\" data-id=\"647349ca-9ebb-4d5f-b81e-500761ec1c5a\" data-label=\"Wanda Elandor\" data-type=\"component\">Wanda Elandor</span><br>• <span class=\"mention-component mention\" data-id=\"82820a96-708d-4a05-b2aa-21e8d582d5de\" data-label=\"Healer\" data-type=\"component\">Healer</span></p>",
+"height": 254.0,
 "outputs": ["d6934b95-7e92-4323-bdd5-35d6a70683fa", "a89eea4c-0498-419e-9b21-1ce8ddd706bf"],
 "theme": "blue",
 "title": "<p>Play Mode Start</p>",
+"width": 301.0,
 "x": 9760.0,
 "y": 10460.0
 },
@@ -781,9 +833,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["3846c37c-07a1-4c04-98e2-26cd026295d1"],
 "content": "<p>Hang on. I'll be back with help!</p>",
+"height": 185.0,
 "outputs": ["4fd2cc78-c8ff-48fd-bcbc-b0e8c42f857d"],
 "theme": "gold",
 "title": "<p>I'll be back</p>",
+"width": 301.0,
 "x": 11280.0,
 "y": 11460.0
 },
@@ -792,9 +846,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["3846c37c-07a1-4c04-98e2-26cd026295d1"],
 "content": "<p>I'm glad I helped.</p>",
+"height": 185.0,
 "outputs": ["3b190ec6-1525-484f-aa4f-5422ff176288"],
 "theme": "moss",
 "title": "<p>Helped successfully</p>",
+"width": 301.0,
 "x": 11300.0,
 "y": 10340.0
 },
@@ -802,9 +858,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["3846c37c-07a1-4c04-98e2-26cd026295d1"],
 "content": "<p>[She looks weak... What should I do?]</p>",
+"height": 185.0,
 "outputs": ["62a9e84c-9652-4636-a796-73a75488bb79", "60df4786-8a65-46ee-a3e9-1df36a5e1f39"],
 "theme": "gold",
 "title": "<p>Health bad</p>",
+"width": 301.0,
 "x": 11300.0,
 "y": 10780.0
 },
@@ -812,9 +870,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["3846c37c-07a1-4c04-98e2-26cd026295d1"],
 "content": "<p>I'm sorry, I must have taken a wrong turn.</p>",
+"height": 205.0,
 "outputs": ["c6932ce2-0e49-4f25-8595-6432208338c2"],
 "theme": "brown",
 "title": "<p>oops wrong turn</p>",
+"width": 301.0,
 "x": 11120.0,
 "y": 11200.0
 },
@@ -822,9 +882,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["82820a96-708d-4a05-b2aa-21e8d582d5de"],
 "content": "<p><em>This element must not be rendered. It only points to the next element (via jumper), where the dialogue begins.</em></p>",
+"height": 226.0,
 "outputs": ["da4e52f1-34f6-4cd8-90de-abf7c24c648a"],
 "theme": "pink",
 "title": "<p><span class=\"mention-component mention\" data-id=\"82820a96-708d-4a05-b2aa-21e8d582d5de\" data-label=\"Healer\" data-type=\"component\">Healer</span> starting element</p>",
+"width": 301.0,
 "x": 10840.0,
 "y": 10620.0
 },
@@ -833,9 +895,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["3846c37c-07a1-4c04-98e2-26cd026295d1"],
 "content": "<p>[She's strong now.]</p>",
+"height": 185.0,
 "outputs": ["929b7bfd-ff9a-471f-ba1b-a5ace253c5f4"],
 "theme": "moss",
 "title": "<p>Health good</p>",
+"width": 301.0,
 "x": 11300.0,
 "y": 10560.0
 },
@@ -843,9 +907,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["3846c37c-07a1-4c04-98e2-26cd026295d1"],
 "content": "<p>Hi again. Could you perhaps give me another potion?</p>",
+"height": 205.0,
 "outputs": ["cff4ab38-b38b-4aca-981e-c1e04561421b"],
 "theme": "brown",
-"title": "<p>Ask for help (successfully)</p>",
+"title": "<p>Ask for another potion</p>",
+"width": 301.0,
 "x": 11120.0,
 "y": 10960.0
 },
@@ -853,9 +919,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["3846c37c-07a1-4c04-98e2-26cd026295d1"],
 "content": "<p>I don't know what to do!</p>",
+"height": 185.0,
 "outputs": ["d334c938-ed9e-4869-8307-1dc3a2a1149f"],
 "theme": "gold",
 "title": "<p>Don't know what to do</p>",
+"width": 301.0,
 "x": 12020.0,
 "y": 10920.0
 },
@@ -864,9 +932,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["82820a96-708d-4a05-b2aa-21e8d582d5de"],
 "content": "<pre><code>have_potion = true</code></pre><p>Oh my! But of course! Here, take this healing potion.</p>",
+"height": 253.0,
 "outputs": ["9b1224a4-5546-4f81-96c7-a1865c618291"],
 "theme": "moss",
 "title": "<p>Get potion</p>",
+"width": 301.0,
 "x": 11480.0,
 "y": 10340.0
 },
@@ -875,9 +945,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["647349ca-9ebb-4d5f-b81e-500761ec1c5a"],
 "content": "<p>Thank you, stranger! I feel better already.</p>",
+"height": 205.0,
 "outputs": ["55f77cc3-8c0f-4ff5-b020-2098736aef4d"],
 "theme": "moss",
 "title": "<p>Got healing potion</p>",
+"width": 301.0,
 "x": 12800.0,
 "y": 10540.0
 },
@@ -886,9 +958,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["82820a96-708d-4a05-b2aa-21e8d582d5de"],
 "content": "<p>Greetings traveller, may I help you?</p>",
+"height": 185.0,
 "outputs": ["0879ddb5-e1a2-4b95-a28c-d4df8df845e9", "993d8d9a-ff84-48eb-b531-7b9b2d37cb91"],
 "theme": "cyan",
 "title": "<p>Start</p>",
+"width": 294.0,
 "x": 10180.0,
 "y": 10860.0
 },
@@ -897,9 +971,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["82820a96-708d-4a05-b2aa-21e8d582d5de"],
 "content": "<p>I only had one vial of it, I'm afraid.</p>",
+"height": 185.0,
 "outputs": ["cb3312b7-33b5-43fa-97c9-4f0b7eced680"],
 "theme": "brown",
 "title": "<p>Ask for help (already have)</p>",
+"width": 301.0,
 "x": 11480.0,
 "y": 10960.0
 },
@@ -907,9 +983,11 @@ project_settings = {
 "autoHeight": true,
 "components": ["647349ca-9ebb-4d5f-b81e-500761ec1c5a"],
 "content": "<p><em>This element must not be rendered. It only points to the next element (via jumper), where the dialogue begins.</em></p>",
+"height": 226.0,
 "outputs": ["27fb996a-efe4-45fd-adae-7e63827b2ce5"],
 "theme": "pink",
 "title": "<p><span class=\"mention-component mention\" data-id=\"647349ca-9ebb-4d5f-b81e-500761ec1c5a\" data-label=\"Wanda Elandor\" data-type=\"component\">Wanda Elandor</span> starting element</p>",
+"width": 301.0,
 "x": 10840.0,
 "y": 10220.0
 }
@@ -956,42 +1034,54 @@ project_settings = {
 "034133c4-42d2-45af-9db6-351eadfd5a1e": {
 "autoHeight": true,
 "content": "<p>We've given dialogue starting elements a custom element attribute:</p><p><strong>tag: dialogue_start</strong></p><p>This way, the game engine knows where to look for each NPC's dialogue start.</p><p><em>We've used this solution in the Unreal Engine demo game.</em></p><p>Right click the element and choose \"Properties,\" to see it.</p>",
+"height": 298.0,
 "theme": "cyan",
+"width": 301.0,
 "x": 10180.0,
 "y": 10540.0
 },
 "3701967c-5c90-4474-8838-39d634d1ebf7": {
 "autoHeight": true,
 "content": "<p>Just as with dialogue starts, we've given <strong>dialogue ending elements</strong> a custom element attribute:</p><p><strong>tag: dialogue_end</strong></p><p>This way, the game engine knows not to follow the [Back] connections, which are for Arcweave's Play Mode playability only.</p><p>Right click these elements and choose \"Properties,\" to see the tag attribute.</p>",
+"height": 283.0,
 "theme": "cyan",
+"width": 301.0,
 "x": 11480.0,
 "y": 10620.0
 },
 "43cf8efd-f69f-421b-b65e-227b0b29a37f": {
 "autoHeight": false,
 "content": "<p>These are the elements that the game engine must look for:</p><p>1. They are in the <strong>Starting Board</strong> (which has custom id: <strong>starting_dialogue_elements</strong>—see board's properties).<strong><br></strong>2. They have the relevant NPC's <strong>character component</strong> attached.</p><p><em>We are using this solution in the Godot &amp; Unity demo games.</em></p>",
+"height": 148.0,
 "theme": "pink",
+"width": 781.0,
 "x": 10700.0,
 "y": 10460.0
 },
 "94049948-836b-436d-9105-61a87595fb35": {
 "autoHeight": true,
 "content": "<p>Just as with dialogue starts, we've given <strong>dialogue ending elements</strong> a custom element attribute:</p><p><strong>tag: dialogue_end</strong></p><p>This way, the game engine knows not to follow the [Back] connections, which are for Arcweave's Play Mode playability only.</p><p>Right click these elements and choose \"Properties,\" to see the tag attribute.</p>",
+"height": 283.0,
 "theme": "moss",
+"width": 301.0,
 "x": 11300.0,
 "y": 10040.0
 },
 "d974242a-a65d-4bd6-8670-24c6b02a487f": {
 "autoHeight": true,
 "content": "<p>We've given dialogue starting elements a custom element attribute:</p><p><strong>tag: dialogue_start</strong></p><p>This way, the game engine knows where to look for each NPC's dialogue start.</p><p><em>We've used this solution in the Unreal Engine demo game.</em></p><p>Right click the element and choose \"Properties,\" to see it.</p>",
+"height": 298.0,
 "theme": "cyan",
+"width": 301.0,
 "x": 9720.0,
 "y": 10300.0
 },
 "efda66b1-9841-4a02-a4d2-0d782430726b": {
 "autoHeight": true,
 "content": "<p>This is the starting element for Arcweave's Play Mode. The game engine should ignore this.</p>",
+"height": 101.0,
 "theme": "blue",
+"width": 301.0,
 "x": 9760.0,
 "y": 10340.0
 }
@@ -999,6 +1089,7 @@ project_settings = {
 "startingElement": "5bb43181-eebd-40b8-9561-2e58223c6016",
 "variables": {
 "6e25dd6b-e976-4a80-afc5-5ce2cbcc8228": {
+"cType": "global",
 "name": "have_potion",
 "type": "boolean",
 "value": false
@@ -1008,11 +1099,13 @@ project_settings = {
 "root": true
 },
 "990d6321-43cb-430b-84bd-6b48c574c489": {
+"cType": "global",
 "name": "healer_health",
 "type": "integer",
 "value": 50.0
 },
 "ddee7af7-0fc3-474d-ad6a-4938a330506a": {
+"cType": "global",
 "name": "wanda_health",
 "type": "integer",
 "value": 20.0
