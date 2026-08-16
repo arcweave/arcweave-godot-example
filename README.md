@@ -68,7 +68,7 @@ It is an official Arcweave example serving as inspiration and starting point for
 
 ### Importing & Building the Godot Project
 
-> **Note**: the Arcweave Plugin requires the **.NET** version of **Godot Engine 4** which you can find [here](https://godotengine.org/).
+> **Note**: this project requires the **.NET** version of **Godot Engine 4.4** and the **.NET 8 SDK**. You can download Godot [here](https://godotengine.org/).
 
 Download the project from **Code > Download ZIP**, extract, and import it in Godot.
 
@@ -153,6 +153,8 @@ Each character component has an `obj_id`. We use this to associate each NPC with
 
 They also have a `Color` attribute, which sets the NPC sprite and health bar color.
 
+Wanda has a component variable named `health`. The game reads it with Wanda's `wanda` custom ID as its scope, demonstrating component-scoped state.
+
 The Environment component offers a couple of extra attributes regarding the game environment: `Time` and `Weather`.
 
 #### Boards
@@ -163,6 +165,8 @@ The project has 3 boards:
 * **Wanda Dialogue**: the Wanda dialogue tree.
 * **Healer Dialogue**: the Healer dialogue tree.
 
+The Wanda Dialogue board has the custom ID `wanda_dialogue` and a board variable named `times_met`, which its Arcscript updates independently from variables on other boards.
+
 The Starting Board contains one starting element per NPC dialogue, with the respective component attached to it. These send the flow to the proper board, where the actual dialogue happens.
 
 > Note: in the specific game, the game engine ignores the project's Starting Element.
@@ -172,12 +176,12 @@ The Starting Board contains one starting element per NPC dialogue, with the resp
 The project has 3 global variables:
 
 * `healer_health`
-* `wanda_health`
+* `wanda_health` (retained as a legacy fallback)
 * `have_potion`
 
 Each one has its obvious function:
 
-* all variables of the structure `[obj_id]_health` are the health score of the character with the given `obj_id`. 
+* variables of the structure `[obj_id]_health` are legacy health scores; the example prefers a component-scoped `health` variable when one exists.
 * all variables of the structure `have_[some_item]` as the item's state regarding player inventory: `true` if carried and `false` if not.
 
 ## Connecting the Two Projects

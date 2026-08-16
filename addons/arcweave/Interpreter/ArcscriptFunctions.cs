@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Arcweave.Interpreter.INodes;
+using Arcweave.Project;
 
 namespace Arcweave.Interpreter
 {
@@ -13,20 +14,29 @@ namespace Arcweave.Interpreter
         private ArcscriptState state;
         public Dictionary<string, Func<IList<object>, object>> functions { get; private set; } = new Dictionary<string, Func<IList<object>, object>>();
 
-        public Dictionary<string, Type> returnTypes = new Dictionary<string, Type>()
+        public class FunctionDefinition
         {
-            { "sqrt",  typeof (double) },
-            { "sqr", typeof (double) },
-            { "abs", typeof (double) },
-            { "random", typeof (double) },
-            { "roll", typeof (int) },
-            { "show", typeof (string) },
-            { "reset", typeof (void) },
-            { "resetAll", typeof (void) },
-            { "round", typeof (int) },
-            { "min", typeof (double) },
-            { "max", typeof (double) },
-            { "visits", typeof (int) }
+            public int? MinArgs { get; set; }
+            public int? MaxArgs { get; set; }
+            public Type ArgumentsType { get; set; }
+            public Type ReturnType { get; set; }
+        }
+
+        public static Dictionary<string, FunctionDefinition> FunctionDefinitions =
+        new() {
+            { "abs", new FunctionDefinition { MinArgs=1, MaxArgs=1, ReturnType = typeof(int)} },
+            { "max", new FunctionDefinition { MinArgs=2, ReturnType =  typeof(double)} },
+            { "min", new FunctionDefinition { MinArgs=2, ReturnType = typeof(double)} },
+            { "random", new FunctionDefinition { MinArgs=0, MaxArgs=0, ReturnType = typeof(double)} },
+            { "roll", new FunctionDefinition { MinArgs=1, MaxArgs=2, ReturnType = typeof(int)} },
+            { "round", new FunctionDefinition { MinArgs=1, MaxArgs=1, ReturnType = typeof(int)} },
+            { "sqr", new FunctionDefinition { MinArgs=1, MaxArgs=1, ReturnType = typeof(double)} },
+            { "sqrt", new FunctionDefinition { MinArgs=1, MaxArgs=1, ReturnType = typeof(double)} },
+            { "visits", new FunctionDefinition { MinArgs=0, MaxArgs=1, ReturnType = typeof(int)} },
+            { "show", new FunctionDefinition { MinArgs=1, ReturnType = typeof(string)} },
+            { "reset", new FunctionDefinition { MinArgs=1, ArgumentsType = typeof(Variable), ReturnType = typeof(void)} },
+            { "resetAll", new FunctionDefinition { MinArgs=0, ArgumentsType = typeof(Variable), ReturnType = typeof(void)} },
+            { "resetVisits", new FunctionDefinition { MinArgs=0, MaxArgs = 0, ReturnType = typeof(void)} },
         };
 
         public Functions(string elementId, IProject project, ArcscriptState state) {
@@ -46,6 +56,7 @@ namespace Arcweave.Interpreter
             this.functions["min"] = this.Min;
             this.functions["max"] = this.Max;
             this.functions["visits"] = this.Visits;
+            this.functions["resetVisits"] = this.ResetVisits;
         }
 
         public object Sqrt(IList<object> args) {
@@ -62,7 +73,12 @@ namespace Arcweave.Interpreter
             {
                 n = (double)e.Value;
             }
-            return Math.Sqrt(n);
+            var result = Math.Sqrt(n);
+            if (double.IsNaN(result))
+            {
+                throw new InvalidOperationException("Cannot compute square root of a negative number.");
+            }
+            return result;
         }
 
         public object Sqr(IList<object> args) {
@@ -124,30 +140,40 @@ namespace Arcweave.Interpreter
         public object Show(IList<object> args) {
             List<string> results = new List<string>();
             foreach (Expression arg in args ) {
-                results.Add(arg.Value.ToString());
+                results.Add(arg.ToString());
             }
             string result = String.Join("", results.ToArray());
-            //UnityEngine.Debug.Log(result);
-            // this.state.outputs.Add(result);
+            // Replace escaped sequences with their actual characters
+            result = result
+                .Replace("\\a", "\a")
+                .Replace("\\b", "\b")
+                .Replace("\\f", "\f")
+                .Replace("\\n", "\n")
+                .Replace("\\r", "\r")
+                .Replace("\\t", "\t")
+                .Replace("\\v", "\v")
+                .Replace("\\'", "'")
+                .Replace("\\\"", "\"")
+                .Replace("\\\\", "\\");
             this.state.Outputs.AddScriptOutput(result);
             return null;
         }
 
         public object Reset(IList<object> args) {
             foreach (IVariable argument in args ) {
-                state.SetVarValue(argument.Name, argument.DefaultValue);
+                state.SetVarValue(argument, argument.DefaultValue);
             }
             return null;
         }
 
         public object ResetAll(IList<object> args) {
-            List<string> variableNames = new List<string>();
+            HashSet<string> variableIds = new HashSet<string>();
             foreach ( IVariable argument in args ) {
-                variableNames.Add(argument.Name);
+                variableIds.Add(argument.Id);
             }
-            foreach ( IVariable variable in this._project.Variables ) {
-                if ( !variableNames.Contains(variable.Name) ) {
-                    state.SetVarValue(variable.Name, variable.DefaultValue);
+            foreach ( IVariable variable in this._project.GetAllVariables() ) {
+                if ( !variableIds.Contains(variable.Id) ) {
+                    state.SetVarValue(variable, variable.DefaultValue);
                 }
             }
             return null;
@@ -162,12 +188,13 @@ namespace Arcweave.Interpreter
         public object Min(IList<object> args)
         {
             IList<Expression> arguments = args.Cast<Expression>().ToList();
-            return arguments.Min();
+
+            return arguments.Min().Value;
         }
 
         public object Max(IList<object> args) {
             IList<Expression> arguments = args.Cast<Expression>().ToList();
-            return arguments.Max();
+            return arguments.Max().Value;
         }
 
         public object Visits(IList<object> args) {
@@ -178,6 +205,11 @@ namespace Arcweave.Interpreter
             }
             IElement element = this._project.ElementWithId(elementId);
             return element.Visits;
+        }
+
+        public object ResetVisits(IList<object> args) {
+            this.state.ResetVisits();
+            return null;
         }
     }
 }

@@ -233,16 +233,24 @@ func handle_variable_changes() -> void:
 	var changed_variables: Dictionary = arcweave_node.Story.GetVariableChanges()
 	if changed_variables.is_empty():
 		return
+	var scoped_wanda_health: Object = arcweave_node.Story.Project.GetScopedVariable("health", "wanda")
 	print("Variable changes:")
 	print(changed_variables)
-	for changed_variable: String in changed_variables.keys():
-		if changed_variable.begins_with("have_"): 
-			var item_as_string: String = changed_variable.split("_", 1)[1].to_upper()
+	for variable_id: String in changed_variables.keys():
+		var variable: Object = arcweave_node.Story.Project.GetVariableById(variable_id)
+		if variable == null:
+			continue
+		var variable_name: String = variable.Name
+		if variable_name.begins_with("have_"):
+			var item_as_string: String = variable_name.split("_", 1)[1].to_upper()
 			var item_enum: int = GameItems.get(item_as_string)
-			var new_item_state: bool = changed_variables[changed_variable].newValue
+			var new_item_state: bool = changed_variables[variable_id].newValue
 			inventory_io(item_enum, new_item_state)
-		if changed_variable == "wanda_health": # Yep, it's cheap, but does the job.
-			if changed_variables[changed_variable].oldValue < changed_variables[changed_variable].newValue:
+		var is_wanda_health: bool = variable_name == "wanda_health"
+		if scoped_wanda_health != null and variable_id == scoped_wanda_health.Id:
+			is_wanda_health = true
+		if is_wanda_health: # Yep, it's cheap, but does the job.
+			if changed_variables[variable_id].oldValue < changed_variables[variable_id].newValue:
 				var wanda: CharacterBody3D = $Characters/Wanda
 				wanda.is_healthy = true
 				wanda.animation_player.play("get_up")
@@ -426,9 +434,12 @@ func update_health_bar(npc: CharacterBody3D) -> void:
 	health_bar.value = get_health(npc)
 
 
-# Gets NPC's health by reading relevant "_health" Arcweave variable.
+# Gets NPC health from a scoped component variable, with the legacy global as fallback.
 func get_health(character_node: CharacterBody3D) -> float:
 	var character_name: String = character_node.obj_id.to_lower()
+	var scoped_health: Object = arcweave_node.Story.Project.GetScopedVariable("health", character_name)
+	if scoped_health != null:
+		return scoped_health.Value
 	return arcweave_node.Story.Project.GetVariable(character_name + "_health").Value
 
 
